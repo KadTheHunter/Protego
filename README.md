@@ -1,8 +1,18 @@
+<div align="center">
+
 # Protego
+
+</div>
+
+<div align="center">
 
 **A simple, zero-dependency entity protection and sanitization plugin for Minecraft servers.**
 
 *Name inspired by the Shield Charm from Harry Potter.*
+
+[![Discord](https://img.shields.io/badge/Discord-Flagship-000000?style=for-the-badge&logo=discord&logoColor=39FF14)](https://discord.gg/gvY4rYTgMa)
+
+</div>
 
 ## Features
 
@@ -99,6 +109,11 @@ Most entity protection plugins are bloated, poorly maintained, or require comple
 - **Fast**: Minimal overhead, event-driven design
 - **Secure**: Prevents common NBT exploits and lag machines
 - **Flexible**: Granular control over what entities can exist and how they behave
+
+## Community
+Questions, chat and informal help: [Join the Discord](https://discord.gg/gvY4rYTgMa).
+
+Bugs and feature requests: [GitHub Issues](https://github.com/KadTheHunter/Protego/issues).
 
 ## License
 This plugin is open source. Do whatever you want with it.
