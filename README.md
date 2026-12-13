@@ -32,8 +32,40 @@
 - **Exploit Prevention**: Completely prevents Decimator and Selector Overload attacks from occurring
 
 ### Cleanup Commands
-- **`/evanesco`**: Detects and removes Armor Stands with negative Health/DeathTime values that bypass vanilla cleanup
+- **`/evanesco`**: Removes entities in a radius of chunks around you. Run it with no flags for a broad sweep, or pass targeting flags to clean up specific types.
 *Name inspired by the Vanishing Spell from Harry Potter.*
+
+Player-only, and requires `protego.evanesco`. The radius is in **chunks**, defaults to your configured maximum, and is clamped between 1 and that maximum. Only loaded chunks are touched, and players are never removed.
+
+**WARNING:** With no flags, `/evanesco` removes *everything* in range except players and anything on your keep-list. That is a broad cleanup, not just the undead armor stands it used to target. The keep-list is your only safety net!
+
+#### Targeting Flags
+Flags are single letters, combinable in one token (`-pd`) or separate (`-p -d`). A bare number sets the chunk radius.
+
+| Flag | Removes |
+|------|---------|
+| `-a` | All Armor Stands |
+| `-u` | "Undead" Armor Stands (Health <= 0) |
+| `-m` | All Minecarts |
+| `-p` | All Projectiles (arrows, fireballs, tridents, ender pearls, potions, snowballs, eggs, fireworks, etc.) |
+| `-i` | All Dropped Items |
+| `-d` | All Display Entities (Text, Block, Item, Marker, Interaction) |
+
+With flags, only the selected groups are removed; the keep-list ONLY applies to the untargeted sweep.
+
+*Combining `-u` with `-a` still only removes the undead ones. `-u` takes precedence for armor stands.*
+
+#### Examples
+
+```
+/evanesco          # broad sweep, default radius, keep-list honored
+/evanesco 5        # broad sweep, 5-chunk radius
+/evanesco -u       # just the undead armor stands
+/evanesco -pd 3    # projectiles + displays, 3-chunk radius
+/evanesco -i 10    # dropped items, 10-chunk radius
+```
+
+Flags can be seen in-game with `/protego evanesco`.
 
 ## Installation
 1. Download the latest release
@@ -49,17 +81,17 @@ The configuration file is automatically generated on first run. The default conf
 # Entity types that are completely blocked from spawning
 # Use Bukkit EntityType names (uppercase)
 blocked-entity-types:
-  - ENDER_DRAGON
-  - WITHER
-  - FALLING_BLOCK
-  - TNT
+  - "ENDER_DRAGON"
+  - "WITHER"
+  - "FALLING_BLOCK"
+  - "TNT"
 
 # Entity types that can be spawned but will be stripped specially
 # Use Bukkit EntityType names (uppercase)
 # ENTITIES OTHER THAN THOSE LISTED ARE NOT CURRENTLY SUPPORTED!
 strip-functionality-types:
-  - MINECART_COMMAND
-  - MINECART_MOB_SPAWNER
+  - "MINECART_COMMAND"
+  - "MINECART_MOB_SPAWNER"
 
 # Passenger Type blacklist - these Passengers will be stripped from ALL spawned entities
 # If this list is not empty, it takes priority over the whitelist
@@ -68,30 +100,64 @@ passenger-blacklist: []
 # Passenger Type whitelist - ONLY these Passengers will be kept (all others stripped)
 # Only used if passenger-blacklist is empty
 passenger-whitelist:
-  - TEXT_DISPLAY
-  - BLOCK_DISPLAY
-  - ITEM_DISPLAY
-  - MARKER
-  - INTERACTION
-  - ARMOR_STAND
+  - "TEXT_DISPLAY"
+  - "BLOCK_DISPLAY"
+  - "ITEM_DISPLAY"
+  - "MARKER"
+  - "INTERACTION"
+  - "ARMOR_STAND"
 
 # Global maximum number of entities allowed per chunk (-1 for unlimited)
 global-entity-per-chunk-limit: 100
 
 # Entity types that don't count toward the per-chunk limit
+# Use Bukkit EntityType names (uppercase)
 chunk-limit-exclusions:
   - "TEXT_DISPLAY"
   - "BLOCK_DISPLAY"
   - "ITEM_DISPLAY"
   - "MARKER"
   - "INTERACTION"
+  - "ITEM_FRAME"
+  - "GLOW_ITEM_FRAME"
+  - "PAINTING"
+  - "LEASH_KNOT"
+
+# Entities that are NEVER removed by /evanesco (unless forcefully targeted by a flag)
+# Use Bukkit EntityType names (uppercase)
+evanesco-keep-list:
+  - "TEXT_DISPLAY"
+  - "BLOCK_DISPLAY"
+  - "ITEM_DISPLAY"
+  - "MARKER"
+  - "INTERACTION"
+  - "ITEM_FRAME"
+  - "GLOW_ITEM_FRAME"
+  - "PAINTING"
+  - "LEASH_KNOT"
+
+# Maximum chunk radius /evanesco can search to prevent lag spikes
+# 1 = 3x3 chunks, 5 = 11x11 chunks. Do NOT set this above 10.
+evanesco-max-radius: 5
+
+# Decimator / Selector Overload mitigation limits for items
+#####################################################################
+#   DO NOT CHANGE THESE VALUES UNLESS YOU KNOW WHAT YOU ARE DOING!  #
+# CHANGING THESE VALUES CAN OPEN ATTACK VECTORS FOR MALICIOUS DATA! #
+#####################################################################
+# Maximum allowed serialized NBT string length for entity/block data
+item-max-characters: 65536
+# Maximum allowed recursive depth for NBT tags
+item-max-depth: 12
+# Maximum allowed total NBT nodes
+item-max-nodes: 10000
 ```
 
 ## Commands
-| Command     | Description                                                    | Permission         |
-|-------------|----------------------------------------------------------------|--------------------|
-| `/evanesco` | Removes all Armor Stands with negative Health/DeathTime values | `protego.evanesco` |
-| `/protego`  | Reloads the plugin configuration                               | `protego.reload`   |
+| Command | Description | Permission |
+|---------|-------------|------------|
+| `/evanesco` | Removes entities in a chunk-based radius, with optional targeting flags | `protego.evanesco` |
+| `/protego` | Reloads the configuration, or shows Evanesco help (`/protego evanesco`) | `protego.reload` |
 
 ## Permissions
 | Permission         | Description                                                                                  | Default |
