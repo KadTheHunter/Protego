@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/main/resources/logo.png" alt="Protego Logo" width="100" height="100">
+</p>
+
 <div align="center">
 
 # Protego
