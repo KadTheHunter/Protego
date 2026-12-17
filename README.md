@@ -186,7 +186,7 @@ Questions, chat and informal help: [Join the Discord](https://discord.gg/gvY4rYT
 Bugs and feature requests: [GitHub Issues](https://github.com/KadTheHunter/Protego/issues).
 
 ## License
-This plugin is open source. Do whatever you want with it.
+This plugin is provided under the [MIT License](LICENSE).
 
 ## Credits
 - **Kaddicus** - Original author and maintainer
